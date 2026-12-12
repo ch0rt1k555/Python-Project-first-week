@@ -90,7 +90,7 @@ def add(catalog=list, new_item=dict)->list:
     try:
         if not all([new_item.keys()==products[0].keys()]):
             raise TypeError()
-        if not all([isinstance(catalog, list), isinstance(new_item["name"], str), isinstance(new_item["price"], int), isinstance(new_item["category"], str)]):
+        if not all([isinstance(catalog, list), isinstance(new_item["name"], str), isinstance(new_item["price"], int), isinstance(new_item["category"], str)]): # type: ignore
             raise AttributeError()
         catalog.append(new_item)
     
@@ -103,9 +103,10 @@ def add(catalog=list, new_item=dict)->list:
     return catalog
 
 
-def load_json_data(json_data:str)->json:
+def load_json_data(json_data:str)->dict | list:
     with open(json_data, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     return data
+
 
