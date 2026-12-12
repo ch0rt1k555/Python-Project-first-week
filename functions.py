@@ -58,7 +58,6 @@ def average_cost(product_list:list)->float:
         logging.error(f"Были введены неверные входные данные {product_list}")
 
 
-
 def sort_by_price(product_list:list, sort:str = None)->list:
     try:    
         # Возрастание
@@ -86,18 +85,21 @@ def sort_by_price(product_list:list, sort:str = None)->list:
     except:
         logging.error(f"Были введены неверные входные данные {product_list}")
 
-def add(catalog:list = None, name:str = None, price:int = None, category:str = None)->list:
+
+def add(catalog=list, new_item=dict)->list:
     try:
-        if not all([catalog!=None, name!=None, price!=None, category!=None]):
+        if not all([new_item.keys()==products[0].keys()]):
             raise TypeError()
-        if not all([isinstance(catalog, list), isinstance(name, str), isinstance(price, int), isinstance(category, str)]):
+        if not all([isinstance(catalog, list), isinstance(new_item["name"], str), isinstance(new_item["price"], int), isinstance(new_item["category"], str)]):
             raise AttributeError()
-        catalog.append(dict([("name", name), ("price", price), ("category", category)]))
+        catalog.append(new_item)
     
     except TypeError as e:
         logging.error(f"{type(e).__name__}: Не был введён один из параметров товара")
     except AttributeError as e:
         logging.error(f"{type(e).__name__}: Был не правильно введён один из параметров")
+    except:
+        logging.error("Неизвестная ошибка")
     return catalog
 
 
